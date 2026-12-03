@@ -15,7 +15,7 @@ Then open <http://localhost:8080> and sign on as `DEV` / `ChangeMe!` (set in `.e
 | <http://localhost:8080/> | Sim i's launchpad: Code, Terminal, the source editor, Profiles and Receive from an IBM i, each opening in a tab of its own. For the `SIMADMIN` group's members, which `DEV` is in; anyone else who signs on is sent to the terminal. |
 | <http://localhost:8080/code/> | code-server (VS Code) on `source/`, for `DEV` only. Saving a member compiles it on Sim i; the first save asks for `DEV`'s password. F5 on an RPG member debugs it. |
 | <http://localhost:8080/terminal/> | GreenGlow Connect: 5250 sessions on Sim i, signing on with Sim i's users. |
-| `localhost:2323` | Any TN5250 client. Try `CALL DEMOCUST/CUSTMNT`, `CALL DEMOLIB/HELLO`, or the CRM in `source/CRMDEMO` (see its README): sign on as `CRMUSR1`, `CRMUSR2` or `CRMUSR3` (password `Crm12345`) and you're in its menu. |
+| `localhost:2323` | Any TN5250 client. Try `CALL DEMOCUST/CUSTMNT`, `CALL DEMOLIB/HELLO`, `CALL DEMOLIB/ENHDEMO` (windows, selection fields and push buttons, drawn by the terminal itself when it has the enhanced 5250 interface: in GreenGlow, turn on the connection's Enhanced interface setting), or the CRM in `source/CRMDEMO` (see its README): sign on as `CRMUSR1`, `CRMUSR2` or `CRMUSR3` (password `Crm12345`) and you're in its menu. |
 
 ## What's here
 
