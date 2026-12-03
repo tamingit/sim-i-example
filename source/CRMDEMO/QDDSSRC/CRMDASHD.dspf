@@ -3,6 +3,9 @@
      A* the file. If no key is pressed within 2 seconds the READ times
      A* out (status 1331) and the program refreshes the data.
      A* Lines 9-14 and 17-25 carry embedded 5250 color attributes.
+     A* TSKBTN is a push button by the open task count: on a display with
+     A* the enhanced 5250 interface it can be clicked, and pressing it is
+     A* the same as F7 (My tasks). Other displays draw it with characters.
      A                                      DSPSIZ(27 132 *DS4)
      A                                      INDARA
      A                                      CA03
@@ -51,6 +54,8 @@
      A                                  4100'Open'
      A            KTASKS         5Y 0O  4116EDTCDE(3)
      A                                      OVRDTA
+     A            TSKBTN         2Y 0B  4123PSHBTNFLD
+     A                                      PSHBTNCHC(1 'View' CF07)
      A                                  5  4'Prospects'
      A            KPROS          5Y 0O  5 20EDTCDE(3)
      A                                      OVRDTA

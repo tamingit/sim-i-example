@@ -13,6 +13,9 @@
 //
 //   Bars, task lines and feed lines contain 5250 attribute bytes
 //   (x'20'-x'3F') to color parts of a single output field.
+//
+//   The View push button by the open task count (TSKBTN) is tied to
+//   CF07, so clicking it arrives here as F7 and opens My tasks.
 // ===================================================================
 ctl-opt dftactgrp(*no) actgrp('CRMDEMO') bnddir('CRMBND')
         option(*srcstmt : *nodebugio) datfmt(*iso) timfmt(*iso);
@@ -154,7 +157,7 @@ dow *on;
   select;
     when wsAid = KEY_F03;
       leave;
-    when wsAid = KEY_F07;
+    when wsAid = KEY_F07;               // F7 or the View button
       CRMACT(0);
       ind.putOvr = *off;
     when wsAid = KEY_F08;

@@ -197,6 +197,10 @@ CRMDEMO/CRM *PRINT     print a report
   program checks `MAX(EVTID)` and reloads when it has changed. `PUTOVR`
   and `OVRDTA` send only the changed fields, which keeps the screen
   steady.
+- **Task button** in the dashboard: a `PSHBTNFLD` push button by the
+  open task count, with `PSHBTNCHC(1 'View' CF07)`. On a terminal with
+  the enhanced 5250 interface it is a button you click; pressing it
+  sends F7, so it opens My tasks. Other terminals draw it with characters.
 - **Colored bars** in the dashboard are single output fields with 5250
   attribute bytes (`x'20'`-`x'3F'`) inside the data. If your terminal
   shows these as odd characters, that is the part to look at.
