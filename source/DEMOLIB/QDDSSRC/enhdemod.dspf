@@ -1,0 +1,56 @@
+     A* Enhanced interface demo. On a display with the enhanced 5250
+     A* interface (ACS, or GreenGlow with its connection's Enhanced
+     A* interface setting) the summary is a window, the choices are
+     A* selection fields and push buttons, the name shows in reverse
+     A* image while the cursor is in it, Field Exit from the name goes
+     A* on to the notes, and the notes go on from line to line. Any
+     A* other display gets the same screens drawn with characters.
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      CA03(03 'Exit')
+     A          R MAIN
+     A                                  1 29'Enhanced Interface Demo'
+     A                                      DSPATR(HI)
+     A                                  3  2'Choose, then press Enter or OK.'
+     A                                  5  2'Name . . . . .'
+     A            NAME          20A  B  5 20ENTFLDATR
+     A                                      FLDCSRPRG(NOTES)
+     A                                  7  2'Color  . . . .'
+     A            COLOR          2Y 0B  7 20SNGCHCFLD((*NUMCOL 3))
+     A                                      CHOICE(1 '>Red')
+     A                                      CHOICE(2 '>Green')
+     A                                      CHOICE(3 '>Blue')
+     A                                      CHOICE(4 '>Yellow')
+     A                                      CHOICE(5 '>Purple')
+     A                                      CHOICE(6 '>Orange')
+     A                                 10  2'Extras . . . .'
+     A            EXTRAS         2Y 0B 10 20MLTCHCFLD
+     A                                      CHOICE(1 'Gift wrap')
+     A                                      CHOICE(2 'Express delivery')
+     A                                      CHOICE(3 'Printed receipt')
+     A                                      CHCCTL(1 &XTRA1)
+     A                                      CHCCTL(2 &XTRA2)
+     A                                      CHCCTL(3 &XTRA3)
+     A            XTRA1          1Y 0H
+     A            XTRA2          1Y 0H
+     A            XTRA3          1Y 0H
+     A                                 14  2'Notes  . . . .'
+     A            NOTES         80A  B 14 20CNTFLD(40) CHECK(LC)
+     A            BUTTON         2Y 0B 19 20PSHBTNFLD
+     A                                      PSHBTNCHC(1 'OK')
+     A                                      PSHBTNCHC(2 'Exit' CA03)
+     A                                 23  2'F3=Exit'
+     A                                      COLOR(BLU)
+     A          R SUMMARY
+     A                                      WINDOW(6 12 8 52)
+     A                                      WDWTITLE((*TEXT 'Your choices'))
+     A                                      OVERLAY
+     A                                  2  2'Name:'
+     A            SNAME         20A  O  2 10
+     A                                  3  2'Color:'
+     A            SCOLOR        10A  O  3 10
+     A                                  4  2'Extras:'
+     A            SEXTRAS       42A  O  4 10
+     A                                  5  2'Notes:'
+     A            SNOTES        42A  O  5 10
+     A                                  7  2'Press Enter to go back.'
+     A                                      COLOR(BLU)
